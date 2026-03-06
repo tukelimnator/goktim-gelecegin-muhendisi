@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yeni Dünya Düzeninde Mühendis Olmak — Furkan Tükel</title>
+  <meta name="description"
+    content="Lise öğrencilerine yeni dünya düzeninde başarı için gereken beceriler: esneklik, iletişim, network, teknik yetkinlik ve küresel deneyim." />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --c: #00f5ff;
+      /* cyan */
+      --p: #b44fff;
+      /* purple */
+      --g: #ffd700;
+      /* gold */
+      --r: #ff2d7b;
+      /* pink-red */
+      --gr: #00ff88;
+      /* green */
+      --bg: #000810;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: 'Rajdhani', sans-serif;
+      color: #fff;
+    }
+
+    /* scanlines */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, .14) 2px, rgba(0, 0, 0, .14) 4px);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── SLIDER ── */
+    #track {
+      display: flex;
+      width: 1000vw;
+      height: 100vh;
+      transition: transform .8s cubic-bezier(.77, 0, .18, 1);
+    }
+
+    /* TOFA photo gallery slide */
+    #s0::before {
+      background-image: url('images/tofa2.jpg');
+    }
+
+    #s0::after {
+      background: radial-gradient(ellipse 90% 70% at 50% 50%, rgba(0, 20, 60, .15) 0%, rgba(0, 0, 0, .88) 100%);
+    }
+
+    #stravel::before {
+      background-image: url('images/travel_japonya.jpg');
+    }
+
+    #stravel::after {
+      background: radial-gradient(ellipse 90% 70% at 50% 50%, rgba(255, 100, 0, .08) 0%, rgba(0, 0, 0, .88) 100%);
+    }
+
+    #stime::before {
+      background-image: url('images/slide_time.png');
+    }
+
+    #stime::after {
+      background: radial-gradient(ellipse 90% 70% at 50% 50%, rgba(255, 215, 0, .08) 0%, rgba(0, 0, 0, .88) 100%);
+    }
+
+    #scrisis::before {
+      background-image: url('images/slide_crisis.png');
+    }
+
+    #scrisis::after {
+      background: radial-gradient(ellipse 90% 70% at 50% 50%, rgba(255, 40, 0, .1) 0%, rgba(0, 0, 0, .88) 100%);
+    }
+
+    .tofa-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      width: 90%;
+      max-width: 1200px;
+      height: 100%;
+      padding: 76px 0 90px;
+    }
+
+    .tofa-header {
+      text-align: center;
+    }
+
+    .tofa-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .tphoto {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 245, 255, .2);
+      box-shadow: 0 0 30px rgba(0, 245, 255, .1);
+      position: relative;
+    }
+
+    .tphoto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tphoto:first-child {
+      grid-row: span 1;
+      aspect-ratio: 16/10;
+    }
+
+    .tphoto:not(:first-child) {
+      aspect-ratio: 4/3;
+    }
+
+    .tphoto-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 12px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: rgba(0, 245, 255, .8);
+      text-transform: uppercase;
+    }
+
+    .tofa-stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* travel 4-photo mosaic */
+    .travel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 1;
+      flex-shrink: 0;
+      justify-self: center;
+    }
+
+    .tg-photo {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 165, 0, .25);
+      box-shadow: 0 0 20px rgba(255, 130, 0, .1);
+      position: relative;
+    }
+
+    .tg-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tg-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 5px 10px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .85));
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: rgba(255, 200, 0, .85);
+      text-transform: uppercase;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      flex-shrink: 0;
+      position: relative;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid red;
+    }
+
+    .slide::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(.28) saturate(1.5);
+      transform: scale(1.08);
+      transition: transform 10s ease;
+      z-index: 0;
+    }
+
+    .slide.active::before {
+      transform: scale(1);
+    }
+
+    #s1::before {
+      background-image: url('images/slide1.png');
+    }
+
+    #s2::before {
+      background-image: url('images/slide2.png');
+    }
+
+    #s3::before {
+      background-image: url('images/slide3.png');
+    }
+
+    #s4::before {
+      background-image: url('images/slide4.png');
+    }
+
+    #s5::before {
+      background-image: url('images/slide5.png');
+    }
+
+    #s6::before {
+      background-image: url('images/slide6.png');
+    }
+
+    .slide::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    #s1::after {
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 100, 200, .12) 0%, rgba(0, 0, 0, .82) 100%);
+    }
+
+    #s2::after {
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(180, 79, 255, .1) 0%, rgba(0, 0, 0, .82) 100%);
+    }
+
+    #s3::after {
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(255, 165, 0, .1) 0%, rgba(0, 0, 0, .82) 100%);
+    }
+
+    #s4::after {
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 245, 255, .09) 0%, rgba(0, 0, 0, .82) 100%);
+    }
+
+    #s5::after {
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(30, 80, 255, .1) 0%, rgba(0, 0, 0, .82) 100%);
+    }
+
+    #s6::after {
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(255, 45, 123, .1) 0%, rgba(0, 0, 0, .82) 100%);
+    }
+
+    /* ── LAYOUT ── */
+    .sc {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      width: 88%;
+      max-width: 1280px;
+      height: 100%;
+      padding: 76px 0 96px;
+    }
+
+    /* image box */
+    .si {
+      width: 100%;
+      max-width: 430px;
+      aspect-ratio: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 245, 255, .2);
+      box-shadow: 0 0 60px rgba(0, 245, 255, .12), 0 0 120px rgba(180, 79, 255, .08);
+      animation: fl 7s ease-in-out infinite;
+      position: relative;
+      justify-self: center;
+    }
+
+    .si img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .si::before,
+    .si::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--c);
+      border-style: solid;
+      z-index: 3;
+    }
+
+    .si::before {
+      top: -1px;
+      left: -1px;
+      border-width: 3px 0 0 3px;
+    }
+
+    .si::after {
+      bottom: -1px;
+      right: -1px;
+      border-width: 0 3px 3px 0;
+    }
+
+    @keyframes fl {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-14px)
+      }
+    }
+
+    /* text area */
+    .st {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .snum {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: rgba(255, 255, 255, .22);
+      letter-spacing: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      border: 1px solid;
+      border-radius: 4px;
+      padding: 4px 12px;
+      width: fit-content;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      box-shadow: 0 0 8px currentColor;
+      animation: bl 1.3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes bl {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .25
+      }
+    }
+
+    .bc {
+      color: var(--c);
+      border-color: rgba(0, 245, 255, .35);
+      background: rgba(0, 245, 255, .05);
+    }
+
+    .bp {
+      color: var(--p);
+      border-color: rgba(180, 79, 255, .35);
+      background: rgba(180, 79, 255, .05);
+    }
+
+    .bg {
+      color: var(--g);
+      border-color: rgba(255, 215, 0, .35);
+      background: rgba(255, 215, 0, .05);
+    }
+
+    .br {
+      color: var(--r);
+      border-color: rgba(255, 45, 123, .35);
+      background: rgba(255, 45, 123, .05);
+    }
+
+    .bgr {
+      color: var(--gr);
+      border-color: rgba(0, 255, 136, .35);
+      background: rgba(0, 255, 136, .05);
+    }
+
+    .stitle {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(19px, 2.6vw, 36px);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .gc {
+      background: linear-gradient(130deg, #fff 0%, var(--c) 55%, var(--p) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gp {
+      background: linear-gradient(130deg, #fff 0%, var(--p) 55%, var(--r) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gg {
+      background: linear-gradient(130deg, #fff 0%, var(--g) 55%, #ff9000 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .ggr {
+      background: linear-gradient(130deg, #fff 0%, var(--gr) 55%, var(--c) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gr {
+      background: linear-gradient(130deg, #fff 0%, var(--r) 55%, var(--p) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .ssub {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(10px, 1.1vw, 14px);
+      font-weight: 600;
+      color: rgba(255, 255, 255, .45);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .sdesc {
+      font-size: clamp(14px, 1.1vw, 17px);
+      line-height: 1.75;
+      color: rgba(255, 255, 255, .78);
+      max-width: 510px;
+    }
+
+    .sdesc strong {
+      color: var(--c);
+    }
+
+    /* quote */
+    .qb {
+      border-left: 3px solid;
+      padding: 10px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: clamp(14px, 1.2vw, 17px);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.5;
+      background: rgba(255, 255, 255, .03);
+    }
+
+    /* callout */
+    .cb {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 13px 16px;
+      border: 1px solid;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cb::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    .ci {
+      font-size: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ct {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .8);
+      line-height: 1.5;
+    }
+
+    .ctt {
+      font-family: 'Orbitron', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* stats */
+    .sr {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sb {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 16px;
+      border: 1px solid rgba(0, 245, 255, .2);
+      border-radius: 10px;
+      background: rgba(0, 245, 255, .04);
+      min-width: 80px;
+    }
+
+    .sv {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(18px, 2vw, 26px);
+      font-weight: 700;
+      color: var(--c);
+      line-height: 1;
+    }
+
+    .sl {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .4);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    /* tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid;
+      letter-spacing: 1px;
+    }
+
+    .tc {
+      border-color: rgba(0, 245, 255, .4);
+      color: var(--c);
+      background: rgba(0, 245, 255, .06);
+    }
+
+    .tp {
+      border-color: rgba(180, 79, 255, .4);
+      color: var(--p);
+      background: rgba(180, 79, 255, .06);
+    }
+
+    .tg {
+      border-color: rgba(255, 215, 0, .4);
+      color: var(--g);
+      background: rgba(255, 215, 0, .06);
+    }
+
+    .tr {
+      border-color: rgba(255, 45, 123, .4);
+      color: var(--r);
+      background: rgba(255, 45, 123, .06);
+    }
+
+    .tk {
+      border-color: rgba(0, 255, 136, .4);
+      color: var(--gr);
+      background: rgba(0, 255, 136, .06);
+    }
+
+    /* bullet list */
+    .blist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bitem {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: clamp(13px, 1.1vw, 16px);
+      color: rgba(255, 255, 255, .8);
+      line-height: 1.5;
+    }
+
+    .bicon {
+      flex-shrink: 0;
+      font-size: 16px;
+      margin-top: 1px;
+    }
+
+    /* ── FIXED UI ── */
+    #hdr {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 26px;
+      background: rgba(0, 0, 0, .5);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0, 245, 255, .1);
+    }
+
+    #logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--c);
+      letter-spacing: 3px;
+    }
+
+    #logo span {
+      color: rgba(255, 255, 255, .35);
+    }
+
+    #cnt {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      color: rgba(0, 245, 255, .55);
+      letter-spacing: 3px;
+    }
+
+    #pbar {
+      position: fixed;
+      top: 58px;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--c), var(--p));
+      box-shadow: 0 0 10px var(--c);
+      z-index: 100;
+      transition: width .8s cubic-bezier(.77, 0, .18, 1);
+    }
+
+    #pp,
+    #pn {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      width: 50px;
+      height: 50px;
+      border: 1px solid rgba(0, 245, 255, .3);
+      background: rgba(0, 0, 0, .5);
+      backdrop-filter: blur(12px);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .3s;
+      color: var(--c);
+    }
+
+    #pp {
+      left: 18px;
+    }
+
+    #pn {
+      right: 18px;
+    }
+
+    #pp:hover,
+    #pn:hover {
+      background: rgba(0, 245, 255, .15);
+      box-shadow: 0 0 20px rgba(0, 245, 255, .3);
+      border-color: var(--c);
+    }
+
+    #pp svg,
+    #pn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    #dots {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      gap: 11px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .2);
+      border: 1px solid rgba(0, 245, 255, .3);
+      cursor: pointer;
+      transition: all .3s;
+    }
+
+    .dot.active {
+      background: var(--c);
+      box-shadow: 0 0 12px var(--c);
+      width: 26px;
+      border-radius: 3px;
+    }
+
+    #hint {
+      position: fixed;
+      bottom: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, .15);
+      pointer-events: none;
+    }
+
+    #pcv {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .35;
+    }
+
+    @media(max-width:860px) {
+      .sc {
+        grid-template-columns: 1fr !important;
+        padding: 72px 20px 114px;
+        overflow-y: auto;
+        gap: 20px;
+      }
+
+      .si {
+        max-width: min(280px, 68vw) !important;
+      }
+
+      .stitle {
+        font-size: clamp(17px, 5vw, 24px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="pcv"></canvas>
+
+  <header id="hdr">
+    <div id="logo">YENİ DÜNYA DÜZENİ <span>//</span> ELEKTRİK &amp; ELEKTRONİK MÜHENDİSLİĞİ</div>
+    <div id="cnt">01 / 07</div>
+  </header>
+  <div id="pbar" style="width:14.28%"></div>
+
+  <button id="pp" aria-label="Önceki">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  </button>
+  <button id="pn" aria-label="Sonraki">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  </button>
+
+  <div id="dots">
+    <div class="dot active" data-s="0"></div>
+    <div class="dot" data-s="1"></div>
+    <div class="dot" data-s="2"></div>
+    <div class="dot" data-s="3"></div>
+    <div class="dot" data-s="4"></div>
+    <div class="dot" data-s="5"></div>
+    <div class="dot" data-s="6"></div>
+    <div class="dot" data-s="7"></div>
+    <div class="dot" data-s="8"></div>
+    <div class="dot" data-s="9"></div>
+  </div>
+  <div id="hint">← → KLAVYE · FAR KAYDIRMA · DOKUNMATIK</div>
+
+  <div id="track">
+
+    <!-- ══ SLIDE 0: TOFA ZİRVESİ — KİMİM BEN? ══ -->
+    <div class="slide active" id="s0">
+      <div class="tofa-wrap">
+        <div class="tofa-header">
+          <div class="snum" style="text-align:center;margin-bottom:8px">// SLIDE 01 — KİMİM BEN?</div>
+          <div class="badge bc" style="margin:0 auto 10px">TOFA ZİRVESİ · KAYSERİ · 3500+ KATILIMCI</div>
+          <h1 class="stitle gc" style="font-size:clamp(18px,2.4vw,32px);text-align:center">
+            Ben de Sizin Sıralarınızda Oturdum —&nbsp;Şimdi Sahnedeyim
+          </h1>
+        </div>
+        <div class="tofa-photos">
+          <div class="tphoto">
+            <img src="images/tofa2.jpg" alt="TOFA Kayseri Kalabalık" />
+            <div class="tphoto-label">// 3500+ Dinleyici</div>
+          </div>
+          <div class="tphoto">
+            <img src="images/tofa3.jpg" alt="TOFA Ana Sahne" />
+            <div class="tphoto-label">// TOFA Ana Sahne</div>
+          </div>
+
+        </div>
+        <div class="tofa-stats">
+          <div class="sb" style="border-color:rgba(0,245,255,.3)">
+            <div class="sv">3500+</div>
+            <div class="sl">Katılımcı</div>
+          </div>
+          <div class="sb" style="border-color:rgba(255,215,0,.3);background:rgba(255,215,0,.04)">
+            <div class="sv" style="color:var(--g)">TOFA</div>
+            <div class="sl">Kayseri Zirvesi</div>
+          </div>
+          <div class="sb" style="border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.04)">
+            <div class="sv" style="color:var(--gr)">EEE</div>
+            <div class="sl">Marmara Üni.</div>
+          </div>
+          <div class="sb" style="border-color:rgba(180,79,255,.3);background:rgba(180,79,255,.04)">
+            <div class="sv" style="color:var(--p)">1</div>
+            <div class="sl">Lise Mezunu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE TRAVEL: DÜNYAYI GEZİN ══ -->
+    <div class="slide" id="stravel">
+      <div class="sc">
+        <div class="travel-grid">
+          <div class="tg-photo">
+            <img src="images/travel_prag.jpg" alt="Prag" />
+            <div class="tg-label">🏰 Prag, Çekya</div>
+          </div>
+          <div class="tg-photo">
+            <img src="images/travel_cin.jpg" alt="Çin Havalimanı" />
+            <div class="tg-label">✈️ Uzak Doğu Yolculuğu</div>
+          </div>
+          <div class="tg-photo">
+            <img src="images/travel_japonya.jpg" alt="Japonya" />
+            <div class="tg-label">🗾 Tokyo, Japonya</div>
+          </div>
+          <div class="tg-photo">
+            <img src="images/travel_barcelona.jpg" alt="Barselona" />
+            <div class="tg-label">🌄 Montserrat, Barselona</div>
+          </div>
+        </div>
+        <div class="st">
+          <div class="snum">// SLIDE 02 — KANIT</div>
+          <div class="badge"
+            style="color:var(--g);border-color:rgba(255,215,0,.35);background:rgba(255,215,0,.05);display:inline-flex;align-items:center;gap:8px;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;border-radius:4px;padding:4px 12px;width:fit-content;">
+            DÜNYAYI GEZİN</div>
+          <h2 class="stitle gg">Konfor Alanı Dışına Çıkmadan<br />Büyüyemezsiniz</h2>
+          <div class="ssub">Japonya · Prag · Barselona · Uzak Doğu</div>
+          <p class="sdesc">
+            Lise yıllarımda gitme hedefi koyduğum her yeri gezdim sayılır. Yurt dışına çıkmak büyük bütçe gerektirmiyor
+            — <strong>Erasmus bursları, öğrenci indirimleri ve doğru planlama</strong> ile her üniversite öğrencisi
+            gezebilir.
+          </p>
+          <div class="blist">
+            <div class="bitem">
+              <div class="bicon">🇯🇵</div>
+              <div><strong style="color:var(--g)">Japonya</strong> — Farklı bir kültürü yaşamak sizi radikal biçimde
+                değiştirir. Disiplin ve inovasyon bir arada.</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🏰</div>
+              <div><strong style="color:var(--g)">Prag</strong> — Avrupa'nın teknik üniversiteleri ile bağlantı kurma
+                fırsatı. Erasmus stajı için ideal.</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🌊</div>
+              <div><strong style="color:var(--g)">Barselona</strong> — Girişimcilik ekosistemi, global network ve
+                Akdeniz enerjisi tek şehirde.</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">✈️</div>
+              <div><strong style="color:var(--g)">Herkese tavsiyem:</strong> İlk yurt dışı yolculuğunu üniversite
+                bitmeden yap. Her bilet bir yatırımdır.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ══ SLIDE 3: YENİ DÜNYA DÜZENİ ══ -->
+    <div class="slide" id="s1">
+      <div class="sc">
+        <div class="si"><img src="images/slide1.png" alt="Yeni Dünya Düzeni" /></div>
+        <div class="st">
+          <div class="snum">// SLIDE 01 — GİRİŞ</div>
+          <div class="badge bc">YENİ DÜNYA DÜZENİ</div>
+          <h1 class="stitle gc">Dünyanız Sizin Zamanınızdan Farklı</h1>
+          <div class="ssub">Yapay Zeka · Blockchain · Dijital Ekonomi · Küresel Rekabet</div>
+          <p class="sdesc">
+            2026'da mühendis olmak, 2000'lerde mühendis olmaktan tamamen farklı. <strong>Teknik bilgi artık tek başına
+              yetmiyor.</strong> Değişime uyum sağlayan, iletişim kurabilen ve dünyayla bağlantılı bireyler öne geçiyor.
+          </p>
+          <div class="qb" style="border-color:var(--c); color:rgba(0,245,255,.85);">
+            "Geleceğin mesleklerinin <strong>%65'i henüz icat edilmedi.</strong> Ama onları yaratacak beceriler bugün
+            öğrenilebilir."
+          </div>
+          <div class="tags">
+            <span class="tag tc">#YeniDünyaDüzeni</span>
+            <span class="tag tp">#YapayZeka</span>
+            <span class="tag tg">#DigitalEconomy</span>
+            <span class="tag tk">#Geleceğin Mühendisi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE 2: ESNEKLİK & UYUM ══ -->
+    <div class="slide" id="s2">
+      <div class="sc">
+        <div class="si"><img src="images/slide2.png" alt="Esneklik ve Uyum" /></div>
+        <div class="st">
+          <div class="snum">// SLIDE 02 — YETKİNLİK #1</div>
+          <div class="badge bp">ESNEKLİK &amp; UYUM YETENEĞİ</div>
+          <h2 class="stitle gp" style="font-size:clamp(16px, 2.2vw, 28px);">EN ZEKİ OLAN DEĞİL,<br />DOĞRU STRATEJİLERİ
+            HAYATA GEÇİREN KAZANIR</h2>
+          <p class="sdesc">
+            Elektrik-elektronik mühendisiyim diyorsunuz — harika. Ama yarın o alanın %40'ı otomasyon tarafından
+            devralınabilir. <strong>Asıl beceri: yeni koşullara hızla şekil alabilmek.</strong>
+          </p>
+          <div class="blist">
+            <div class="bitem">
+              <div class="bicon">⚡</div>
+              <div>Farklı alanlarda temel bilgi edin — yazılım, iş modelleri, tasarım</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🔄</div>
+              <div>Bir şeyin "artık işe yaramadığını" erkenden fark et ve pivot et</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🧠</div>
+              <div>Öğrenmeyi öğren — tek bir teknoloji değil, öğrenme hızı seni kurtarır</div>
+            </div>
+          </div>
+          <div class="cb" style="border-color:rgba(180,79,255,.25); color:var(--p); background:rgba(180,79,255,.04);">
+            <div class="ci">💡</div>
+            <div class="ct"><span class="ctt" style="color:var(--p)">// ANAHTAR FİKİR</span>Nokia'nın çöküşü teknik bir
+              eksiklikten değil, değişmeyi reddetmekten kaynaklandı. Kodları biliyorlardı ama adapte olamadılar.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE 3: İLETİŞİM & EQ/NQ ══ -->
+    <div class="slide" id="s3">
+      <div class="sc">
+        <div class="si"><img src="images/slide3.png" alt="İletişim ve NQ EQ" /></div>
+        <div class="st">
+          <div class="snum">// SLIDE 03 — YETKİNLİK #2</div>
+          <div class="badge bg">İLETİŞİM · EQ · NQ</div>
+          <h2 class="stitle gg">IQ Seni İşe Alır,<br />EQ &amp; NQ Seni Öne Taşır</h2>
+          <p class="sdesc">
+            Mühendisler teknik bilgiye odaklanır — ama projeleri, insanlar hayata geçirir. <strong>EQ (Duygusal
+              Zeka)</strong> ile empati kur, <strong>NQ (Network Zekası)</strong> ile doğru insanlarla bağlan.
+          </p>
+          <div class="sr">
+            <div class="sb" style="border-color:rgba(255,165,0,.3);background:rgba(255,165,0,.05);">
+              <div class="sv" style="color:var(--g)">IQ</div>
+              <div class="sl">İşe Girer</div>
+            </div>
+            <div class="sb" style="border-color:rgba(0,245,255,.3);">
+              <div class="sv">EQ</div>
+              <div class="sl">Yönetici Olur</div>
+            </div>
+            <div class="sb" style="border-color:rgba(0,255,136,.3);background:rgba(0,255,136,.04);">
+              <div class="sv" style="color:var(--gr)">NQ</div>
+              <div class="sl">Lider Olur</div>
+            </div>
+          </div>
+          <div class="blist">
+            <div class="bitem">
+              <div class="bicon">🗣️</div>
+              <div>Fikirlerini net ve ikna edici anlatabilmek teknik bilgi kadar değerli</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">👂</div>
+              <div>Aktif dinleme — konuşan kişiyi gerçekten duymak, sadece cevap beklemek değil</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">✍️</div>
+              <div>İngilizce yazılı iletişim: global fırsatlar için kritik</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE 4: NETWORK ══ -->
+    <div class="slide" id="s4">
+      <div class="sc">
+        <div class="si"><img src="images/slide4.png" alt="Network Gücü" /></div>
+        <div class="st">
+          <div class="snum">// SLIDE 04 — YETKİNLİK #3</div>
+          <div class="badge bc">NETWORK'ÜN GÜCÜ</div>
+          <h2 class="stitle gc">Net Worth = Network</h2>
+          <p class="sdesc">
+            En iyi fırsatlar iş ilanlarında değil, <strong>tanıdıklarınızın referanslarında</strong> gizli. Mühendislik
+            öğrencisi olarak bir network kurmaya bugünden başlayabilirsiniz.
+          </p>
+          <div class="blist">
+            <div class="bitem">
+              <div class="bicon">🌐</div>
+              <div><strong style="color:var(--c)">LinkedIn</strong> — mezun olmadan önce 500+ bağlantı hedefle,
+                profesyonel kimliğini oluştur</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🎓</div>
+              <div><strong style="color:var(--c)">Topluluklar</strong> — IEEE, mühendislik kulüpleri, hackathonlar:
+                insanlar + bilgi + fırsatlar</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🤝</div>
+              <div><strong style="color:var(--c)">Mentor</strong> — alanında 5 yıl ilerisinde birini bul, düzenli konuş.
+                Bu bir kurs kitabının veremeyeceğini verir</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🏆</div>
+              <div><strong style="color:var(--c)">Yarışmalar</strong> — TEKNOFEST, TUBITAK, Bosch, ABB yarışmaları hem
+                CV hem ağ açar</div>
+            </div>
+          </div>
+          <div class="cb" style="border-color:rgba(0,245,255,.25); color:var(--c); background:rgba(0,245,255,.04);">
+            <div class="ci">📡</div>
+            <div class="ct"><span class="ctt" style="color:var(--c)">// FORMÜL</span>Güçlü network = daha fazla fırsat
+              görme + daha hızlı kapı açılma + kriz anında destek</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE 5: TEKNİK BECERİLER ══ -->
+    <div class="slide" id="s5">
+      <div class="sc">
+        <div class="si"><img src="images/slide5.png" alt="Teknik Beceriler EE" /></div>
+        <div class="st">
+          <div class="snum">// SLIDE 05 — YETKİNLİK #4</div>
+          <div class="badge bgr">TEKNİK DERİNLİK</div>
+          <h2 class="stitle ggr">Derin Uzmanlaş,<br />Geniş Düşün</h2>
+          <div class="ssub">Elektrik &amp; Elektronik Mühendisliği — 2026 Sonrası</div>
+          <p class="sdesc">
+            Teknik bilgi hâlâ temel. Ama artık <strong>"T-shaped"</strong> mühendisler isteniyor: bir alanda derinlik,
+            her alanda farkındalık.
+          </p>
+          <div class="blist">
+            <div class="bitem">
+              <div class="bicon">⚡</div>
+              <div><strong style="color:var(--gr)">Güç Elektroniği + Yenilenebilir Enerji</strong> — dünyanın en büyük
+                geçiş alanı</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🤖</div>
+              <div><strong style="color:var(--gr)">Gömülü Sistemler + IoT</strong> — her cihaz akıllanıyor, siz
+                programlayın</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">💻</div>
+              <div><strong style="color:var(--gr)">Python + MATLAB + Simülasyon</strong> — analitik düşüncenin kodu
+              </div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🔬</div>
+              <div><strong style="color:var(--gr)">Bitirme projeni ciddiye al</strong> — bu senin portfolyon, CV'nden
+                güçlü</div>
+            </div>
+          </div>
+          <div class="tags">
+            <span class="tag tk">#PowerElectronics</span>
+            <span class="tag tc">#EmbeddedSystems</span>
+            <span class="tag tg">#YenilenebilirEnerji</span>
+            <span class="tag tp">#IoT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE: ZAMAN YÖNETİMİ ══ -->
+    <div class="slide" id="stime">
+      <div class="sc">
+        <div class="si"><img src="images/slide_time.png" alt="Zaman Yönetimi" /></div>
+        <div class="st">
+          <div class="snum">// SLIDE — YETKİNLİK #5</div>
+          <div class="badge bg">ZAMAN YÖNETİMİ</div>
+          <h2 class="stitle gg">Zamanını Yönetemeyenin<br />Hayatını Başkaları Yönetir</h2>
+          <p class="sdesc">
+            Üniversite hayatında en değerli kaynak para değil, <strong>zamandır.</strong> Herkesin günde 24 saati var —
+            farklılık yaratan bu 24 saati nasıl harcadığındır.
+          </p>
+          <div class="blist">
+            <div class="bitem">
+              <div class="bicon">⏰</div>
+              <div><strong style="color:var(--g)">Gereksizden kaç:</strong> Aimless sosyal medya, değersiz buluşmalar,
+                seni büyütmeyen sohbetler — bunlar sessiz zaman hırsızıdır.</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">📅</div>
+              <div><strong style="color:var(--g)">Haftalık plan yap:</strong> Her Pazar akşamı önümüzdeki haftayı
+                planla.
+                Plansız geçen her gün fırsatsız geçen gündür.</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🎯</div>
+              <div><strong style="color:var(--g)">Önceliklendirme:</strong> "Acil" görünen şeyler çoğu zaman "önemli"
+                değildir. Önemli olana zaman ayır, acil olana değil.</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🔋</div>
+              <div><strong style="color:var(--g)">Enerji yönetimi:</strong> En verimli saatlerini en kritik işlere ayır.
+                Herkesin beyin kapasitesi sınırlıdır.</div>
+            </div>
+          </div>
+          <div class="qb" style="border-color:var(--g); color:rgba(255,215,0,.85);">
+            "Bir saat israf eden, bir saatlik fırsatı geri alamaz." — disiplin fark yaratır.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE: KRİZDEN FIRSAT ══ -->
+    <div class="slide" id="scrisis">
+      <div class="sc">
+        <div class="si"><img src="images/slide_crisis.png" alt="Krizden Fırsat" /></div>
+        <div class="st">
+          <div class="snum">// SLIDE — STRATEJİ</div>
+          <div class="badge br">KRİZ = FIRSAT</div>
+          <h2 class="stitle gr">Herkes Kaçarken<br />Sen Gir</h2>
+          <div class="ssub">Güncel Örnek: SSD Krizi</div>
+          <p class="sdesc">
+            Tarih gösterdi ki <strong>en büyük servetler kriz dönemlerinde kuruldu.</strong> 2008 krizinde Airbnb, Uber,
+            WhatsApp doğdu. Piyasalar düşerken vizyoner olanlar fırsat görür.
+          </p>
+          <div class="cb" style="border-color:rgba(255,45,123,.3); color:var(--r); background:rgba(255,45,123,.04);">
+            <div class="ci">💾</div>
+            <div class="ct">
+              <span class="ctt" style="color:var(--r)">// GÜNCEL ÖRNEK: SSD KRİZİ</span>
+              <em>"Bu konuyu size birazdan detaylı anlatacağım — krizin içinde nasıl fırsat doğduğunu somut olarak
+                göreceğiz."</em>
+            </div>
+          </div>
+          <div class="blist">
+            <div class="bitem">
+              <div class="bicon">📉→📈</div>
+              <div><strong style="color:var(--r)">Kriz anında hareket et:</strong> Çevrenizdeki herkes paniklerken siz
+                analiz edin, planlayın.</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🔍</div>
+              <div><strong style="color:var(--r)">Soruyu sor:</strong> "Bu kriz hangi ihtiyacı ortaya çıkardı? O
+                ihtiyacı
+                kim karşılayacak?"</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🚀</div>
+              <div><strong style="color:var(--r)">Girişimci zihin:</strong> Problem = çözülmemiş iş fırsatı. Şikayet
+                eden
+                kalabalığın içinden sıyrıl.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SLIDE 6: EYLEM ÇAĞRISI ══ -->
+    <div class="slide" id="s6">
+      <div class="sc">
+        <div class="si"><img src="images/slide6.png" alt="Dünyayı Tanı, Krizi Fırsata Çevir" /></div>
+        <div class="st">
+          <div class="snum">// SLIDE 06 — EYLEM ÇAĞRISI</div>
+          <div class="badge br">DÜNYAYI GEZ · KRİZDEN FIRSAT YAP</div>
+          <h2 class="stitle gr">Konfor Alanın Sınırı,<br />Büyümeni Sınırlar</h2>
+          <p class="sdesc">
+            Yurt dışı staj yapın. Erasmus'a gidin. Farklı kültürlerde çalışın. Dünyanın nasıl döndüğünü kitaptan değil,
+            yaşayarak öğrenin. <strong>Krizler en büyük fırsatları gizler</strong> — orası senin için altın madeni
+            olabilir.
+          </p>
+          <div class="blist">
+            <div class="bitem">
+              <div class="bicon">🌍</div>
+              <div><strong style="color:var(--r)">Erasmus / Yurt Dışı Staj</strong> — Almanya, Hollanda, İsveç
+                mühendislik stajları erken başvuru ile mümkün</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">📉→📈</div>
+              <div><strong style="color:var(--r)">Kriz anında hareket et</strong> — 2008'de en büyük tech şirketleri
+                kuruldu. Durgunlukta startup kur, fırsatı yakala</div>
+            </div>
+            <div class="bitem">
+              <div class="bicon">🚀</div>
+              <div><strong style="color:var(--r)">Girişimcilik zihniyeti</strong> — problem görünce şikayet etme, çözüm
+                üret</div>
+            </div>
+          </div>
+          <div class="cb" style="border-color:rgba(255,45,123,.25); color:var(--r); background:rgba(255,45,123,.04);">
+            <div class="ci">🎯</div>
+            <div class="ct"><span class="ctt" style="color:var(--r)">// BUGÜN BAŞLA</span>Mühendislik okurken dünyayı
+              keşfet. Her uçuş, her staj, her konuşma seni bir adım öteye taşır. <strong>Pişman olmayacağın tek şey:
+                denemektir.</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /track -->
+
+  <script>
+    const track = document.getElementById('track');
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const cnt = document.getElementById('cnt');
+    const pbar = document.getElementById('pbar');
+    let cur = 0;
+    const total = slides.length;
+
+    function goTo(n) {
+      if (n < 0 || n >= total) return;
+      slides[cur].classList.remove('active');
+      dots[cur].classList.remove('active');
+      cur = n;
+      slides[cur].classList.add('active');
+      dots[cur].classList.add('active');
+      track.style.transform = `translateX(-${cur * 100}vw)`;
+      cnt.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+      pbar.style.width = ((cur + 1) / total * 100) + '%';
+    }
+
+    document.getElementById('pp').addEventListener('click', () => goTo(cur - 1));
+    document.getElementById('pn').addEventListener('click', () => goTo(cur + 1));
+    dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.s)));
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(cur + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(cur - 1);
+    });
+
+    let tx = 0;
+    document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      const dx = tx - e.changedTouches[0].clientX;
+      if (Math.abs(dx) > 55) goTo(cur + (dx > 0 ? 1 : -1));
+    }, { passive: true });
+
+    let wl = false;
+    document.addEventListener('wheel', e => {
+      if (wl) return; wl = true;
+      goTo(cur + (e.deltaY > 0 ? 1 : -1));
+      setTimeout(() => wl = false, 950);
+    }, { passive: true });
+
+    /* ── Particles ── */
+    const cv = document.getElementById('pcv'), c = cv.getContext('2d');
+    const resize = () => { cv.width = innerWidth; cv.height = innerHeight; };
+    window.addEventListener('resize', resize); resize();
+    const pts = Array.from({ length: 110 }, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4,
+      r: Math.random() * 1.4 + .4, a: Math.random() * .45 + .1,
+      col: Math.random() > .5 ? '0,245,255' : '180,79,255'
+    }));
+    (function tick() {
+      c.clearRect(0, 0, cv.width, cv.height);
+      pts.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > cv.width) p.vx *= -1;
+        if (p.y < 0 || p.y > cv.height) p.vy *= -1;
+        c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        c.fillStyle = `rgba(${p.col},${p.a})`; c.fill();
+      });
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 105) { c.beginPath(); c.moveTo(pts[i].x, pts[i].y); c.lineTo(pts[j].x, pts[j].y); c.strokeStyle = `rgba(0,245,255,${.07 * (1 - d / 105)})`; c.lineWidth = .5; c.stroke(); }
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+
+</html>
